@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你的精神状态使用说明书</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #111111;
+  --ink-soft: #444444;
+  --ink-muted: #888888;
+  --ink-faint: #bbbbbb;
+  --paper: #f7f6f1;
+  --paper-white: #ffffff;
+  --paper-off: #f0efe9;
+  --paper-warm: #ece9e0;
+  --border: #d8d5cc;
+  --border-soft: #e8e5dc;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06), 0 2px 12px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.09), 0 1px 4px rgba(0,0,0,0.05);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+  --radius: 2px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --font-body: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "Courier New", "Courier", monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* subtle paper grain */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+.container {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 28px 18px;
+  min-height: 100vh;
+}
+
+/* ========== 条形码 ========== */
+.barcode {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1px;
+  margin: 24px auto 8px;
+  height: 44px;
+  width: 190px;
+}
+
+.barcode span {
+  display: block;
+  background: var(--ink);
+  width: 2px;
+  height: 100%;
+}
+
+.barcode span:nth-child(odd) { width: 1px; height: 85%; }
+.barcode span:nth-child(3n) { width: 3px; }
+.barcode span:nth-child(5n) { height: 70%; }
+.barcode span:nth-child(7n) { width: 1px; height: 90%; }
+
+.barcode-number {
+  text-align: center;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+  letter-spacing: 4px;
+  margin-bottom: 32px;
+  opacity: 0.7;
+}
+
+/* ========== 页面切换 ========== */
+.page { display: none; }
+.page.active { display: block; animation: page-enter 0.4s cubic-bezier(0.22,1,0.36,1); }
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== 首页 ========== */
+.home-header-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.home-header-line::before,
+.home-header-line::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.home-header-label {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: var(--ink-faint);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.home-title {
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.45;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  font-family: var(--font-body);
+}
+
+.home-subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 40px;
+  line-height: 1.8;
+  font-style: italic;
+}
+
+/* 输入框组 */
+.input-group {
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.input-group label {
+  display: block;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  background: var(--paper-white);
+  font-size: 15px;
+  color: var(--ink);
+  outline: none;
+  font-family: var(--font-body);
+  border-radius: var(--radius);
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  box-shadow: var(--shadow-sm);
+}
+
+.input-group input:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(17,17,17,0.06), var(--shadow-sm);
+  background: var(--paper-white);
+}
+
+.input-group input::placeholder {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* 开始按钮 */
+.btn-start {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  margin-top: 36px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  letter-spacing: 4px;
+  cursor: pointer;
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 2px 0 #000, var(--shadow-md);
+}
+
+.btn-start::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.07), transparent);
+  pointer-events: none;
+}
+
+.btn-start:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #000, var(--shadow-lg);
+}
+
+.btn-start:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #000, var(--shadow-sm);
+}
+
+.home-footer {
+  text-align: center;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--ink-faint);
+  margin-top: 18px;
+  line-height: 1.8;
+  letter-spacing: 1px;
+}
+
+/* ========== 答题页 ========== */
+.progress-bar-container {
+  margin-bottom: 32px;
+}
+
+.progress-text {
+  font-size: 10px;
+  color: var(--ink-muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-text::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--ink);
+  border-radius: 50%;
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.progress-bar {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.5s cubic-bezier(0.22,1,0.36,1);
+  width: 0%;
+  position: relative;
+}
+
+.progress-fill::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  background: var(--ink);
+  border-radius: 50%;
+  transition: opacity 0.3s;
+}
+
+.progress-dots {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.progress-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.progress-dot:hover {
+  background: var(--ink-muted);
+}
+
+.progress-dot.answered {
+  background: var(--ink);
+}
+
+.progress-dot.current {
+  background: var(--ink);
+  transform: scale(1.8);
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--ink);
+}
+
+/* 问题区域 */
+.question-area {
+  min-height: 400px;
+}
+
+.question-number {
+  font-size: 10px;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: 2px;
+  background: var(--paper-white);
+}
+
+.question-text {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.7;
+  margin-bottom: 28px;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.option {
+  padding: 15px 18px;
+  border: 1px solid var(--border);
+  background: var(--paper-white);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+  font-family: var(--font-body);
+  text-align: left;
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.option::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.option:hover {
+  border-color: var(--ink-soft);
+  color: var(--ink);
+  transform: translateX(3px);
+  box-shadow: var(--shadow-md);
+}
+
+.option:hover::before {
+  background: var(--ink-muted);
+}
+
+.option:active {
+  transform: translateX(1px) scale(0.99);
+}
+
+.option.selected {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 2px 0 #000, var(--shadow-md);
+  transform: translateX(0);
+}
+
+.option.selected::before {
+  background: rgba(255,255,255,0.3);
+}
+
+.question-area.fade-out {
+  opacity: 0;
+  transform: translateX(-16px);
+  transition: all 0.22s cubic-bezier(0.4,0,1,1);
+}
+
+.question-area.fade-in {
+  opacity: 0;
+  transform: translateX(16px);
+}
+
+.question-area.fade-in.show {
+  opacity: 1;
+  transform: translateX(0);
+  transition: all 0.3s cubic-bezier(0.22,1,0.36,1);
+}
+
+/* ========== 结果页 ========== */
+.result-card {
+  border: 1px solid var(--border);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 顶部大色块区域 */
+.result-hero {
+  padding: 34px 24px 26px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.08));
+  pointer-events: none;
+}
+
+.result-emoji {
+  font-size: 84px;
+  line-height: 1;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 6px 16px rgba(0,0,0,0.2));
+  display: inline-block;
+  animation: emoji-float 3s ease-in-out infinite;
+}
+
+@keyframes emoji-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.result-stamp {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 54px;
+  height: 54px;
+  border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-15deg);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+}
+
+.result-stamp-text {
+  color: rgba(255,255,255,0.75);
+  font-size: 8px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.3;
+  letter-spacing: 1px;
+}
+
+.result-hero-model {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  letter-spacing: 3px;
+  opacity: 0.7;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.result-hero-name {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.18;
+  margin-bottom: 14px;
+  letter-spacing: 0;
+}
+
+.result-match-tag {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+  /* backdrop-filter 在实色背景上无效，移除 */
+}
+
+.result-match-comment {
+  font-size: 12px;
+  opacity: 0.72;
+  margin-top: 8px;
+  font-style: normal;
+  line-height: 1.7;
+}
+
+/* 截图区 */
+#result-screenshot {
+  background: var(--paper-white);
+  padding: 26px 22px 20px;
+}
+
+/* 详情折叠区 */
+.result-details {
+  background: var(--paper-white);
+  border-top: 1px dashed var(--border);
+}
+
+.detail-block {
+  border-bottom: 1px dashed var(--border-soft);
+}
+
+.detail-block:last-child {
+  border-bottom: none;
+}
+
+.detail-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: background 0.15s;
+}
+
+.detail-summary::-webkit-details-marker { display: none; }
+
+.detail-summary:hover {
+  background: var(--paper-off);
+}
+
+.detail-label {
+  font-size: 10px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: none;
+  color: var(--ink-muted);
+}
+
+.detail-arrow {
+  font-size: 12px;
+  color: var(--ink-faint);
+  transition: transform 0.2s cubic-bezier(0.22,1,0.36,1);
+}
+
+details[open] .detail-arrow {
+  transform: rotate(180deg);
+}
+
+.detail-block > :not(summary) {
+  padding: 4px 22px 18px;
+  animation: detail-open 0.25s cubic-bezier(0.22,1,0.36,1);
+}
+
+@keyframes detail-open {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 雷达图 */
+.radar-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: 0 0 14px;
+  padding: 6px 0 0;
+}
+
+.radar-stage {
+  position: relative;
+  width: 280px;
+  height: 252px;
+}
+
+#result-radar {
+  position: absolute;
+  left: 30px;
+  top: 14px;
+  display: block;
+}
+
+.radar-axis {
+  position: absolute;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: rgba(0,0,0,0.76);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: 0 0 2px rgba(255,255,255,0.92);
+  letter-spacing: 0;
+}
+
+.radar-axis.top {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.radar-axis.right {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.radar-axis.bottom {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.radar-axis.left {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.result-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.result-meta > div {
+  padding: 8px 0;
+}
+
+.result-meta > div:nth-child(odd) {
+  padding-right: 12px;
+  border-right: 1px dashed var(--border-soft);
+}
+
+.result-meta > div:nth-child(even) {
+  padding-left: 12px;
+}
+
+.result-meta dt {
+  color: var(--ink-faint);
+  font-size: 10px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: none;
+  margin-bottom: 6px;
+}
+
+.result-meta dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.result-section {
+  margin-bottom: 22px;
+}
+
+.result-section-title {
+  font-size: 10px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+  text-transform: none;
+  margin-bottom: 11px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.result-section-title::before {
+  content: "◆";
+  font-size: 6px;
+  color: var(--ink-muted);
+}
+
+.result-overview {
+  font-size: 14px;
+  line-height: 1.92;
+  color: #3f3f3f;
+}
+
+/* 场景列表 */
+.scene-list {
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--ink-soft);
+}
+
+.scene-yes::before {
+  content: "\2713\0020";
+  font-weight: 700;
+}
+
+.scene-no::before {
+  content: "\2717\0020";
+  color: #e74c3c;
+  font-weight: 700;
+}
+
+/* 注意事项 */
+.notice-list {
+  counter-reset: notice;
+}
+
+.notice-item {
+  font-size: 14px;
+  line-height: 1.84;
+  color: var(--ink-soft);
+  margin-bottom: 11px;
+  padding-left: 24px;
+  position: relative;
+}
+
+.notice-item::before {
+  counter-increment: notice;
+  content: counter(notice) ".";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* 故障 */
+.fault-item {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: var(--paper-off);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+}
+
+.fault-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+  line-height: 1.55;
+}
+
+.fault-solution {
+  font-size: 13px;
+  color: var(--ink-soft);
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+  line-height: 1.78;
+}
+
+/* 保修 */
+.warranty-text {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+  padding: 15px;
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--ink-muted);
+  background: var(--paper-off);
+  font-style: normal;
+}
+
+/* 条形码 */
+.result-barcode {
+  padding: 12px 22px 16px;
+  background: var(--paper-off);
+  text-align: center;
+  border-top: 1px solid var(--border-soft);
+}
+
+.result-barcode-lines {
+  display: flex;
+  justify-content: center;
+  gap: 1px;
+  height: 24px;
+  margin-bottom: 5px;
+}
+
+.result-barcode-lines span {
+  display: block;
+  background: var(--border);
+  width: 1px;
+  height: 100%;
+}
+
+.result-barcode-lines span:nth-child(odd) { width: 2px; height: 80%; }
+.result-barcode-lines span:nth-child(3n) { width: 1px; height: 90%; }
+.result-barcode-lines span:nth-child(4n) { width: 3px; }
+
+.result-barcode-id {
+  font-size: 8px;
+  font-family: var(--font-mono);
+  color: var(--ink-faint);
+  letter-spacing: 3px;
+}
+
+/* 按钮组 */
+.result-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.btn-save, .btn-retry {
+  flex: 1;
+  padding: 15px;
+  font-size: 13px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0;
+  border-radius: var(--radius);
+  transition: all 0.18s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-save {
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 0 2px 0 #000;
+}
+
+.btn-save:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #000;
+}
+
+.btn-save:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #000;
+}
+
+.btn-retry {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-retry:hover {
+  border-color: var(--ink-soft);
+  color: var(--ink);
+  background: var(--paper-off);
+}
+
+.btn-retry:active {
+  background: var(--paper-warm);
+}
+
+.result-disclaimer {
+  text-align: center;
+  font-size: 11px;
+  font-family: var(--font-body);
+  color: var(--ink-faint);
+  margin-top: 22px;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+/* ========== Toast ========== */
+.save-toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 24px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  border-radius: var(--radius-md);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.22,1,0.36,1);
+  pointer-events: none;
+  z-index: 100;
+  letter-spacing: 2px;
+  box-shadow: var(--shadow-lg);
+}
+
+.save-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ========== 加载动画 ========== */
+.loading-overlay {
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+  z-index: 50;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.loading-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.loading-icon {
+  width: 48px;
+  height: 48px;
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.loading-icon::before,
+.loading-icon::after {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--ink);
+}
+
+.loading-icon::before {
+  inset: 0;
+  border-radius: 50%;
+  animation: spin-outer 2s linear infinite;
+}
+
+.loading-icon::after {
+  inset: 8px;
+  border-radius: 50%;
+  border-color: var(--ink-faint);
+  animation: spin-inner 1.4s linear infinite reverse;
+}
+
+@keyframes spin-outer {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes spin-inner {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  animation: loading-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes loading-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.loading-bar {
+  width: 100px;
+  height: 1px;
+  background: var(--border);
+  margin-top: 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+.loading-bar-inner {
+  width: 40%;
+  height: 100%;
+  background: var(--ink);
+  animation: loading-move 1.4s cubic-bezier(0.4,0,0.2,1) infinite;
+}
+
+@keyframes loading-move {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+.result-section--last {
+  margin-bottom: 0;
+}
+
+.farewell-text {
+  margin: 20px 0 8px;
+  padding: 18px 22px;
+  border-top: 1px dashed var(--border);
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+  font-style: normal;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+/* 按钮 disabled 状态 */
+.btn-save:disabled, .btn-retry:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* 触摸设备禁用 hover 位移，避免残留 */
+@media (hover: none) {
+  .option:hover {
+    transform: none;
+    border-color: var(--border);
+    color: var(--ink-soft);
+    box-shadow: var(--shadow-sm);
+  }
+  .option:hover::before {
+    background: transparent;
+  }
+}
+
+/* 加载遮罩（已在上方定义，此处为补充规则） */
+
+/* ========== 首页社交元素 ========== */
+.home-social {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--border);
+}
+
+.home-social-count {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.home-social-count span {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.home-hot-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.home-hot-label {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: var(--ink-faint);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.home-hot-tag {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--ink-soft);
+  background: var(--paper-off);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 3px 8px;
+  letter-spacing: 0.5px;
+}
+
+/* ========== 里程碑提示 ========== */
+.milestone-toast {
+  height: 0;
+  overflow: hidden;
+  text-align: center;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+  letter-spacing: 2px;
+  transition: height 0.3s cubic-bezier(0.22,1,0.36,1), opacity 0.3s;
+  opacity: 0;
+}
+
+.milestone-toast.show {
+  height: 28px;
+  opacity: 1;
+}
+
+/* ========== 导出态（截图时加在 result-card 上）========== */
+.is-exporting .result-meta       { margin-bottom: 10px; padding-bottom: 10px; }
+.is-exporting .radar-wrap        { margin-bottom: 8px; padding-top: 2px; }
+.is-exporting .result-section    { margin-bottom: 14px; }
+.is-exporting .result-overview   { line-height: 1.7; }
+.is-exporting .scene-list        { line-height: 1.8; }
+.is-exporting .fault-item        { margin-bottom: 10px; padding: 9px 12px; }
+.is-exporting .farewell-text     { margin: 12px 0 4px; padding: 12px 18px; }
+.is-exporting .detail-content    { padding: 10px 18px 12px; }
+
+/* ========== 深色模式 ========== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8e6df;
+    --ink-soft: #b0ada4;
+    --ink-muted: #6e6b64;
+    --ink-faint: #3e3c38;
+    --paper: #141412;
+    --paper-white: #1c1b18;
+    --paper-off: #201f1c;
+    --paper-warm: #252320;
+    --border: #2e2c28;
+    --border-soft: #252320;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.3), 0 2px 12px rgba(0,0,0,0.2);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.4), 0 1px 4px rgba(0,0,0,0.25);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  body {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  .result-card {
+    border-color: var(--border);
+  }
+
+  .option {
+    background: var(--paper-off);
+  }
+
+  .option:hover {
+    background: var(--paper-warm);
+    border-color: var(--ink-muted);
+  }
+
+  .option.selected {
+    background: var(--paper-warm);
+  }
+
+  input[type="text"],
+  input[type="number"] {
+    background: var(--paper-off);
+    color: var(--ink);
+    border-color: var(--border);
+  }
+
+  input[type="text"]::placeholder,
+  input[type="number"]::placeholder {
+    color: var(--ink-faint);
+  }
+
+  .loading-overlay {
+    background: rgba(20,20,18,0.92);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ========== 首页 ========== -->
+  <div class="page active" id="page-home">
+    <div class="barcode" id="barcode-top"></div>
+    <div class="barcode-number">SN-2026-SPIRIT-MFG</div>
+
+    <div class="home-header-line"><span class="home-header-label">精神状态诊断系统 v2026</span></div>
+
+    <h1 class="home-title">你的精神状态<br>使用说明书</h1>
+    <p class="home-subtitle">每个人都是一款限量版产品，<br>只是大部分已经过了保修期。</p>
+
+    <div class="input-group">
+      <label>产品昵称（选填）</label>
+      <input type="text" id="input-name" placeholder="不填则默认为本产品" maxlength="12">
+    </div>
+
+    <div class="input-group">
+      <label>出厂年份（选填）</label>
+      <input type="number" id="input-year" placeholder="例如：1998" min="1940" max="2015">
+    </div>
+
+    <button class="btn-start" id="btn-start">开始检测</button>
+    <p class="home-footer">全程约2分钟 · 共15题 · 不收费<br>不录指纹 · 不传输灵魂</p>
+
+    <!-- 社交计数器 -->
+    <div class="home-social">
+      <div class="home-social-count"><span id="social-count">12,847</span> 人已完成检测</div>
+      <div class="home-hot-strip">
+        <span class="home-hot-label">近期热门</span>
+        <span class="home-hot-tag">KG-001 空壳运行中</span>
+        <span class="home-hot-tag">BZ-999 超频不稳定</span>
+        <span class="home-hot-tag">MX-200 专业摸鱼</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 答题页 ========== -->
+  <div class="page" id="page-quiz">
+    <div class="progress-bar-container">
+      <div class="progress-text" id="progress-text">正在扫描中... 1/15</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-dots" id="progress-dots"></div>
+    </div>
+
+    <!-- 里程碑提示 -->
+    <div class="milestone-toast" id="milestone-toast"></div>
+
+    <div class="question-area" id="question-area">
+      <div class="question-number" id="question-number"></div>
+      <div class="question-text" id="question-text"></div>
+      <div class="options" id="options"></div>
+    </div>
+  </div>
+
+  <!-- ========== 结果页 ========== -->
+  <div class="page" id="page-result">
+    <div class="result-card" id="result-card">
+
+      <!-- 顶部大色块 -->
+      <div class="result-hero" id="result-hero">
+        <div class="result-stamp">
+          <div class="result-stamp-text">已检测<br>TESTED</div>
+        </div>
+        <div class="result-emoji" id="result-emoji"></div>
+        <div class="result-hero-model" id="result-hero-model"></div>
+        <div class="result-hero-name" id="result-hero-name"></div>
+        <div class="result-match-tag" id="result-match-tag"></div>
+        <div class="result-match-comment" id="result-match-comment"></div>
+      </div>
+
+      <!-- ===== 截图区（保存图片时截取此区域）===== -->
+      <div id="result-screenshot">
+        <dl class="result-meta">
+          <div>
+            <dt>产品昵称</dt>
+            <dd id="result-nickname"></dd>
+          </div>
+          <div>
+            <dt>出厂日期</dt>
+            <dd id="result-date"></dd>
+          </div>
+          <div>
+            <dt>已运行时长</dt>
+            <dd id="result-runtime"></dd>
+          </div>
+          <div>
+            <dt>当前固件版本</dt>
+            <dd id="result-firmware"></dd>
+          </div>
+        </dl>
+
+        <!-- 雷达图 -->
+        <div class="radar-wrap">
+          <div class="radar-stage">
+            <canvas id="result-radar" width="220" height="220"></canvas>
+            <span class="radar-axis top">能量值</span>
+            <span class="radar-axis right">社交意愿</span>
+            <span class="radar-axis bottom">情绪稳定度</span>
+            <span class="radar-axis left">自我认知</span>
+          </div>
+        </div>
+
+        <div class="result-section">
+          <div class="result-section-title">产品概述</div>
+          <div class="result-overview" id="result-overview"></div>
+        </div>
+
+        <!-- 条形码（截图区内） -->
+        <div class="result-barcode">
+          <div class="result-barcode-lines" id="result-barcode-lines"></div>
+          <div class="result-barcode-id" id="result-barcode-id"></div>
+        </div>
+      </div>
+
+      <!-- ===== 折叠详情区 ===== -->
+      <div class="result-details">
+        <details class="detail-block" open>
+          <summary class="detail-summary">
+            <span class="detail-label">适用场景</span>
+            <span class="detail-arrow">▾</span>
+          </summary>
+          <div class="scene-list" id="result-scenes"></div>
+        </details>
+
+        <details class="detail-block">
+          <summary class="detail-summary">
+            <span class="detail-label">使用注意事项</span>
+            <span class="detail-arrow">▾</span>
+          </summary>
+          <div class="notice-list" id="result-notices"></div>
+        </details>
+
+        <details class="detail-block">
+          <summary class="detail-summary">
+            <span class="detail-label">常见故障及排除方法</span>
+            <span class="detail-arrow">▾</span>
+          </summary>
+          <div id="result-faults"></div>
+        </details>
+
+        <details class="detail-block">
+          <summary class="detail-summary">
+            <span class="detail-label">保修条款</span>
+            <span class="detail-arrow">▾</span>
+          </summary>
+          <div class="warranty-text" id="result-warranty"></div>
+        </details>
+      </div>
+
+      <!-- 出厂寄语 -->
+      <div class="farewell-text" id="result-farewell"></div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn-save" id="btn-save">保存为图片</button>
+      <button class="btn-retry" id="btn-retry">再测一次</button>
+    </div>
+
+    <p class="result-disclaimer">本说明书由AI生成，仅供娱乐。<br>你比任何说明书能描述的都要复杂、珍贵得多。</p>
+  </div>
+
+</div>
+
+<!-- 加载动画 -->
+<div class="loading-overlay" id="loading">
+  <div class="loading-icon"></div>
+  <div class="loading-text">正在生成说明书</div>
+  <div class="loading-bar"><div class="loading-bar-inner"></div></div>
+</div>
+
+<!-- 保存提示 -->
+<div class="save-toast" id="save-toast">图片已保存</div>
+
+<script>
+// ==================== 题目数据 ====================
+var questions = [
+  {
+    id: 1,
+    text: "早上闹钟响了，你的第一反应是？",
+    options: [
+      { text: "秒关，翻身继续睡，闹钟算什么东西", scores: { E: -1, S: -1 } },
+      { text: "躺着刷十分钟手机，假装自己在清醒", scores: { E: -1, K: 1 } },
+      { text: "弹起来，但不是因为精神好，是因为焦虑", scores: { E: 2, S: -1 } },
+      { text: "正常起床，甚至比闹钟早醒了", scores: { E: 2, S: 2 } }
+    ]
+  },
+  {
+    id: 2,
+    text: "你的手机屏幕使用时间报告出来了，你的反应？",
+    options: [
+      { text: "不敢看，看了会难过", scores: { K: -1, S: -1 } },
+      { text: "看了，震惊两秒，然后继续刷", scores: { K: 1, S: -1 } },
+      { text: "认真反思了三分钟，第四分钟打开了短视频", scores: { K: -1, C: 1 } },
+      { text: "我根本没开这个功能，眼不见心不烦", scores: { K: -1, S: 1 } }
+    ]
+  },
+  {
+    id: 3,
+    text: "朋友突然约你明天出门，你的内心活动是？",
+    options: [
+      { text: "我先看看有没有合理的借口拒绝", scores: { C: -1, K: 1 } },
+      { text: "好耶！终于有人记得我了", scores: { C: 1, S: -1 } },
+      { text: "去也行不去也行，看明天精神状态吧", scores: { C: -1, S: 1 } },
+      { text: "已经在想穿什么了", scores: { C: 1, E: 1 } }
+    ]
+  },
+  {
+    id: 4,
+    text: "你上一次发朋友圈是什么时候？",
+    options: [
+      { text: "上个月？上上个月？记不清了", scores: { C: -1, E: -1 } },
+      { text: "昨天，但发完就设置了三天可见", scores: { C: 1, S: -1 } },
+      { text: "我只发工作相关的，个人生活不发", scores: { C: -1, K: 1 } },
+      { text: "经常发，想发就发，管别人怎么想", scores: { C: 1, S: 1 } }
+    ]
+  },
+  {
+    id: 5,
+    text: "深夜12点，你一个人在家，最可能在做什么？",
+    options: [
+      { text: "毫无目的地刷手机，处于一种空洞的清醒状态", scores: { E: -2, K: -2 } },
+      { text: "突然开始打扫卫生或者收拾房间", scores: { E: 1, S: -1 } },
+      { text: "在某个聊天框里打了一段话，又全部删掉了", scores: { C: -1, S: -1 } },
+      { text: "睡了，我12点前就睡了", scores: { E: 2, S: 2 } }
+    ]
+  },
+  {
+    id: 6,
+    text: "有人问你最近怎么样，你的标准回答是？",
+    options: [
+      { text: "还行吧（然后迅速转移话题）", scores: { C: -1, K: -1 } },
+      { text: "别提了（但其实也没什么大事）", scores: { C: 1, S: -1 } },
+      { text: "挺好的（其实不太好但不想说）", scores: { C: -1, S: 1 } },
+      { text: "真的会认真回答最近的状态", scores: { C: 1, K: 1 } }
+    ]
+  },
+  {
+    id: 7,
+    text: "你的收藏夹/稍后再看列表现在是什么状态？",
+    options: [
+      { text: "几百条，从来没看过，收藏即学会", scores: { E: -1, K: 1 } },
+      { text: "偶尔会翻，但翻到第三条就走神了", scores: { E: -1, S: -1 } },
+      { text: "定期清理，不需要的就删", scores: { E: 1, S: 1 } },
+      { text: "我不用收藏，看到什么当场就消化掉", scores: { E: 1, K: 1 } }
+    ]
+  },
+  {
+    id: 8,
+    text: "工作日下午三点，你的状态最接近哪个？",
+    options: [
+      { text: "灵魂已经下班了，身体还在工位上", scores: { E: -2, K: 1 } },
+      { text: "在摸鱼和焦虑之间反复横跳", scores: { E: -1, S: -1 } },
+      { text: "靠咖啡/奶茶续命中，还能撑", scores: { E: 1, S: -1 } },
+      { text: "居然还挺有精神的", scores: { E: 2, S: 2 } }
+    ]
+  },
+  {
+    id: 9,
+    text: "你的备忘录/笔记软件里最多的内容是？",
+    options: [
+      { text: "半夜写的一些感悟，第二天看觉得自己是谁", scores: { S: -1, K: 1 } },
+      { text: "各种密码和验证码", scores: { K: -1, S: 1 } },
+      { text: "详细的计划和待办清单（完成率另说）", scores: { K: 1, E: -1 } },
+      { text: "基本是空的，我都记脑子里", scores: { K: -1, E: 1 } }
+    ]
+  },
+  {
+    id: 10,
+    text: "你现在手机里有几个未读消息？",
+    options: [
+      { text: "三位数以上，我已经放弃了", scores: { C: -1, S: -1 } },
+      { text: "会定期清理，强迫症不允许有红点", scores: { S: 1, K: 1 } },
+      { text: "该回的都回了，不想回的就养着", scores: { C: 1, K: 1 } },
+      { text: "我不太收到消息", scores: { C: -1, E: -1 } }
+    ]
+  },
+  {
+    id: 11,
+    text: "上一次你觉得真开心啊是因为什么？",
+    options: [
+      { text: "一个人的时候吃到了好吃的东西", scores: { C: -1, S: 1 } },
+      { text: "想不起来了......", scores: { S: -2, E: -2 } },
+      { text: "和某个人聊天聊得很开心", scores: { C: 2, S: 2 } },
+      { text: "完成了一件拖了很久的事", scores: { E: 1, K: 1 } }
+    ]
+  },
+  {
+    id: 12,
+    text: "你照镜子的时候一般在想什么？",
+    options: [
+      { text: "今天也好累的样子", scores: { E: -1, S: -1 } },
+      { text: "还行，过得去", scores: { S: 1, K: -1 } },
+      { text: "会认真看一下自己，调整一下状态", scores: { K: 1, S: 1 } },
+      { text: "尽量不照，减少和自己对视的机会", scores: { K: -1, S: -1 } }
+    ]
+  },
+  {
+    id: 13,
+    text: "你最近的精神支柱是什么？",
+    options: [
+      { text: "一部剧/一个游戏/一个UP主", scores: { C: -1, S: 1 } },
+      { text: "下一个假期/下一次发工资", scores: { S: -1, E: 1 } },
+      { text: "一个具体的人", scores: { C: 1, S: 1 } },
+      { text: "没有，我就这么硬撑着", scores: { S: -2, E: -2 } }
+    ]
+  },
+  {
+    id: 14,
+    text: "如果你的生活需要重启，你最想重装哪个系统？",
+    options: [
+      { text: "睡眠系统，已经严重故障", scores: { E: -2, S: -2 } },
+      { text: "社交系统，太久没更新了", scores: { C: -1, E: -1 } },
+      { text: "动力系统，油箱空了", scores: { E: -1, K: -1 } },
+      { text: "都还行，不用重装，打个补丁就好", scores: { S: 2, E: 2 } }
+    ]
+  },
+  {
+    id: 15,
+    text: "做完这套题，你现在的感受是？",
+    options: [
+      { text: "被看穿了，有点不舒服", scores: { K: 1, S: -1 } },
+      { text: "还挺好玩的，我要截图发出去", scores: { C: 1, E: 1 } },
+      { text: "就那样吧，也不是第一次做这种测试了", scores: { S: 1, C: -1 } },
+      { text: "想看看结果能多离谱", scores: { K: 1, E: 1 } }
+    ]
+  }
+];
+
+// ==================== 类型视觉配置 ====================
+var typeVisuals = {
+  "ZS-404": {
+    emoji: "\uD83E\uDEAB",
+    color: "#8E8E93",
+    bgLight: "#F2F2F7",
+    bgHero: "linear-gradient(135deg, #8E8E93 0%, #636366 100%)",
+    heroText: "#ffffff",
+    tagBg: "rgba(255,255,255,0.25)",
+    tagText: "#ffffff",
+    matchComment: "系统已读不回，产品已停产待重启"
+  },
+  "KG-001": {
+    emoji: "\uD83E\uDEE5",
+    color: "#5B7B9D",
+    bgLight: "#EEF2F7",
+    bgHero: "linear-gradient(135deg, #5B7B9D 0%, #3D5A80 100%)",
+    heroText: "#ffffff",
+    tagBg: "rgba(255,255,255,0.25)",
+    tagText: "#ffffff",
+    matchComment: "脑子清楚，身体躺平，灵魂飘着"
+  },
+  "QX-520": {
+    emoji: "\uD83C\uDFA2",
+    color: "#9B59B6",
+    bgLight: "#F5EEF8",
+    bgHero: "linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%)",
+    heroText: "#ffffff",
+    tagBg: "rgba(255,255,255,0.25)",
+    tagText: "#ffffff",
+    matchComment: "上一秒爆笑，下一秒沉默，从不无聊"
+  },
+  "BZ-999": {
+    emoji: "\uD83D\uDD25",
+    color: "#E74C3C",
+    bgLight: "#FDEDEC",
+    bgHero: "linear-gradient(135deg, #E74C3C 0%, #C0392B 100%)",
+    heroText: "#ffffff",
+    tagBg: "rgba(255,255,255,0.25)",
+    tagText: "#ffffff",
+    matchComment: "油门焊死，方向盘可选，刹车已拆"
+  },
+  "MX-200": {
+    emoji: "\uD83D\uDC1F",
+    color: "#1ABC9C",
+    bgLight: "#E8F8F5",
+    bgHero: "linear-gradient(135deg, #1ABC9C 0%, #16A085 100%)",
+    heroText: "#ffffff",
+    tagBg: "rgba(255,255,255,0.25)",
+    tagText: "#ffffff",
+    matchComment: "不是不行，是不想，请尊重专业摸鱼人"
+  },
+  "YH-007": {
+    emoji: "\uD83D\uDC7B",
+    color: "#95A5A6",
+    bgLight: "#F0F3F4",
+    bgHero: "linear-gradient(135deg, #95A5A6 0%, #7F8C8D 100%)",
+    heroText: "#ffffff",
+    tagBg: "rgba(255,255,255,0.25)",
+    tagText: "#ffffff",
+    matchComment: "你可能已经忘了我在这个群聊里"
+  },
+  "DZ-110": {
+    emoji: "\uD83D\uDD0B",
+    color: "#27AE60",
+    bgLight: "#EAFAF1",
+    bgHero: "linear-gradient(135deg, #27AE60 0%, #229954 100%)",
+    heroText: "#ffffff",
+    tagBg: "rgba(255,255,255,0.25)",
+    tagText: "#ffffff",
+    matchComment: "满电运行，请注意别给别人充过头了"
+  },
+  "FG-888": {
+    emoji: "\uD83E\uDDE9",
+    color: "#E67E22",
+    bgLight: "#FEF5E7",
+    bgHero: "linear-gradient(135deg, #E67E22 0%, #F39C12 50%, #9B59B6 100%)",
+    heroText: "#ffffff",
+    tagBg: "rgba(255,255,255,0.25)",
+    tagText: "#ffffff",
+    matchComment: "说明书写不下你，限定版无法被定义"
+  },
+  "PM-996": {
+    emoji: "\u26A1",
+    color: "#D35400",
+    bgLight: "#FDF2E9",
+    bgHero: "linear-gradient(135deg, #D35400 0%, #E67E22 100%)",
+    heroText: "#ffffff",
+    tagBg: "rgba(255,255,255,0.25)",
+    tagText: "#ffffff",
+    matchComment: "007的身体，996的灵魂，ICU的预约单"
+  },
+  "SL-000": {
+    emoji: "\uD83D\uDCA4",
+    color: "#5D6D7E",
+    bgLight: "#EBF0F5",
+    bgHero: "linear-gradient(135deg, #5D6D7E 0%, #2C3E50 100%)",
+    heroText: "#ffffff",
+    tagBg: "rgba(255,255,255,0.25)",
+    tagText: "#ffffff",
+    matchComment: "活着的意义就是下一次闭眼"
+  },
+  "DD-250": {
+    emoji: "\uD83D\uDDE3\uFE0F",
+    color: "#C0392B",
+    bgLight: "#FDEDEC",
+    bgHero: "linear-gradient(135deg, #C0392B 0%, #E74C3C 100%)",
+    heroText: "#ffffff",
+    tagBg: "rgba(255,255,255,0.25)",
+    tagText: "#ffffff",
+    matchComment: "替所有人说了他们不敢说的话"
+  },
+  "NB-666": {
+    emoji: "\uD83C\uDFAD",
+    color: "#2E86C1",
+    bgLight: "#EBF5FB",
+    bgHero: "linear-gradient(135deg, #2E86C1 0%, #1A5276 100%)",
+    heroText: "#ffffff",
+    tagBg: "rgba(255,255,255,0.25)",
+    tagText: "#ffffff",
+    matchComment: "同事觉得你正常，只有你知道真相"
+  },
+  "ERR-000": {
+    emoji: "\uD83D\uDC7E",
+    color: "#00FF41",
+    bgLight: "#0a0a0a",
+    bgHero: "linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%)",
+    heroText: "#00FF41",
+    tagBg: "rgba(0,255,65,0.2)",
+    tagText: "#00FF41",
+    matchComment: "检测到未知信号源，建议立即隔离"
+  }
+};
+
+// ==================== 结果类型数据 ====================
+var resultTypes = {
+  "ZS-404": {
+    model: "ZS-404",
+    name: "精神状态：已停产",
+    overview: "本产品已于近期悄悄停产，但由于没人来得及发布公告，它仍在货架上积灰。核心处理器偶尔闪烁一下，证明还没有彻底报废，但所有主要功能均已暂停服务。不建议在此状态下进行任何高强度操作，包括但不限于振作起来、想开点以及你应该出去走走。",
+    scenesYes: ["被窝", "发呆", "假装在忙"],
+    scenesNo: ["任何需要热情的场合", "团建", "需要解释你怎么了的场合"],
+    notices: [
+      "请勿摇晃本产品试图使其恢复运转，这只会让情况更糟",
+      "本产品仍保留基本的呼吸和刷手机功能，请珍惜这来之不易的运行",
+      "投喂碳水化合物和猫咪视频可能短暂激活产品，但不保证持续时长",
+      "如果本产品主动说出我没事，请理解为我正在用最后的电量维持体面"
+    ],
+    faults: [
+      { title: "故障1：连续多天对一切事物失去兴趣", solution: "这不是故障，这是节能模式，本产品正在保护剩余电量" },
+      { title: "故障2：在人群中突然产生强烈的疏离感", solution: "建议切换至独处模式，不必强制社交" },
+      { title: "故障3：凌晨3点异常清醒且感到存在主义危机", solution: "已知bug，暂无补丁，建议播放白噪音等待自动休眠" }
+    ],
+    warranty: "本产品的厂商已读不回所有售后请求。但请注意，停产不等于报废。很多经典产品都经历过停产期，之后以复刻版的形式重新上架，甚至比初代更好。本产品只是在等一个重新上架的时机。",
+    farewell: "你不是坏掉了，你只是在等一个重启的理由。那个理由不需要很大，一杯热的就够了。"
+  },
+  "KG-001": {
+    model: "KG-001",
+    name: "空壳运行中",
+    overview: "本产品目前处于低功耗运行模式。核心处理器仍在工作，自我诊断系统运行正常，但能量模块和社交模块均已进入休眠状态。简单来说：脑子很清楚，但身体和心都不太想动。这不是故障，这是一种节能策略。",
+    scenesYes: ["独处", "发呆", "深夜清醒"],
+    scenesNo: ["团建", "被cue发言", "需要表演开心的场合"],
+    notices: [
+      "请勿在本产品能量低于20%时要求其振作起来，可能触发死机",
+      "本产品偶尔会在深夜进入异常活跃模式，此为正常现象，请勿惊慌",
+      "向本产品投喂猫咪视频/碳水/好听的话可小幅恢复能量值",
+      "本产品很清楚自己的状态，不需要外部诊断，谢谢"
+    ],
+    faults: [
+      { title: "故障1：周一无法启动", solution: "灌入一杯美式，等待30-45分钟，若仍无响应则建议请假" },
+      { title: "故障2：收到在吗消息后进入假死状态", solution: "此为自我保护机制，通常24-72小时后自动恢复" },
+      { title: "故障3：偶尔在人群中突然感到一阵空虚", solution: "无解，但本产品已经习惯了" }
+    ],
+    warranty: "本产品不支持退换。购买（出生）即视为同意终身绑定协议。厂商不对使用过程中的任何精神损耗负责。但请放心，本产品虽然经常低电量运行，但从未真正关机过。它还在这里，只是需要时间充电。",
+    farewell: "低电量不是终点，是提醒你该充电了。你知道怎么充，只是还没找到插座。"
+  },
+  "QX-520": {
+    model: "QX-520",
+    name: "情绪过山车",
+    overview: "本产品配备了高功率情绪引擎和超灵敏社交雷达，能量充沛但情绪稳定系统长期处于维修状态。上一秒还在大笑，下一秒可能就沉默了。不是产品质量问题，是出厂时就选了剧情丰富的人生剧本。",
+    scenesYes: ["深夜谈心", "KTV", "分享欲爆发的时刻"],
+    scenesNo: ["需要情绪稳定输出的场合", "做重大决定的当天", "看催泪电影（会哭到脱水）"],
+    notices: [
+      "本产品的情绪波动不代表对你有意见，可能只是风吹过来的方向变了",
+      "在本产品情绪高峰期作出的任何承诺，请48小时后再确认是否有效",
+      "本产品很擅长关心别人，但不太擅长处理自己的情绪，请偶尔主动问一下",
+      "请不要说你想太多了，这句话会触发本产品的自毁程序"
+    ],
+    faults: [
+      { title: "故障1：一首歌/一句话/一个场景突然触发大量回忆", solution: "正常现象，本产品的缓存清理功能比较弱，等它缓一缓" },
+      { title: "故障2：社交场合极度活跃但回家后极度沉默", solution: "电池已在社交中耗尽，需独处充电，建议不要追问" },
+      { title: "故障3：反复纠结一件其实不大的事情", solution: "已知的处理器空转bug，建议让本产品把想法说出来或写下来" }
+    ],
+    warranty: "本产品的情绪系统虽然不太稳定，但这恰恰说明它是真的在运行，而不是假装在线。能大笑也能大哭的产品，才是还没丧失核心功能的产品。感受力是你最贵的配件，不要试图关闭它。",
+    farewell: "你的情绪不是bug，是你还活着的证明。感受得到，就还来得及。"
+  },
+  "BZ-999": {
+    model: "BZ-999",
+    name: "暴走模式",
+    overview: "本产品当前处于高速运转状态，能量模块全开但导航系统似乎离线了。它很忙，非常忙，但如果你问它在忙什么，它可能也说不清楚。这是一台永远在踩油门但偶尔忘了方向盘在哪的高性能机器。",
+    scenesYes: ["赶DDL", "凌晨突然想健身/学习/创业", "被激怒后的报复性努力"],
+    scenesNo: ["冷静思考人生方向", "需要耐心等待的场合", "做长期规划"],
+    notices: [
+      "本产品可能同时打开17个任务但没有一个做完，这是feature不是bug",
+      "请勿在本产品暴走期间试图让其冷静一下，会被反弹",
+      "本产品的高能量状态可能在毫无征兆的情况下切换为断电模式，请做好准备",
+      "建议定期帮本产品清理后台运行的焦虑进程，释放内存"
+    ],
+    faults: [
+      { title: "故障1：凌晨2点突然制定了一份详细的人生规划，第二天完全忘记", solution: "本产品的夜间创意模块与白天执行模块尚未打通，已列入下次更新计划" },
+      { title: "故障2：因为一件小事突然全盘否定自己", solution: "情绪校准模块偏差，建议重启（睡一觉），醒来后会自动修正" },
+      { title: "故障3：每天都很累但停不下来", solution: "警告：电机过热，强制休息不是偷懒，是必要的散热" }
+    ],
+    warranty: "本产品的暴走模式虽然看起来混乱，但本质是因为内心有一团火还没熄。大多数人的问题是点不着火，而你的问题只是还没找到壁炉。方向会有的，在那之前，至少你还在跑。",
+    farewell: "有火是好事。别让别人替你决定烧向哪里。"
+  },
+  "MX-200": {
+    model: "MX-200",
+    name: "摸鱼机皇",
+    overview: "本产品已完美掌握了人类文明中最精妙的技能——在看似什么都没做的情况下维持内心的祥和与宁静。能量不高但足够用，情绪异常稳定，自我认知清晰到令人嫉妒。它不是不行，它只是不想。",
+    scenesYes: ["上班但实际在冥想", "被窝里的哲学思考", "看别人焦虑自己不焦虑"],
+    scenesNo: ["需要激情演讲的场合", "任何DDL的最后一小时", "被问你的梦想是什么"],
+    notices: [
+      "本产品的低能量不代表出了问题，它只是在以最优能耗比运行",
+      "请不要试图给本产品打鸡血，它的免疫系统会自动过滤所有励志内容",
+      "本产品偶尔会展现惊人的洞察力，然后迅速恢复摸鱼状态，仿佛什么都没发生",
+      "与本产品相处的最佳方式是一起安静地待着，各玩各的手机"
+    ],
+    faults: [
+      { title: "故障1：连续三天没有任何生产力输出", solution: "这不是故障。请参考产品设计理念：本产品的核心功能不是生产力" },
+      { title: "故障2：偶尔被社会时钟刺激到产生短暂焦虑", solution: "焦虑会在30分钟内自动消退，本产品的防焦虑涂层很厚" },
+      { title: "故障3：被别人说你怎么一点都不着急", solution: "正确回答：急也没用，不如先吃点好的" }
+    ],
+    warranty: "本产品可能不是市面上最高效的型号，但绝对是故障率最低的。在一个所有人都在拼命内卷的世界里，能心安理得地摸鱼，本身就是一种了不起的功能。请珍惜本产品的出厂设置，不要试图超频。",
+    farewell: "摸鱼是一种哲学。你只是比别人更早想通了。"
+  },
+  "YH-007": {
+    model: "YH-007",
+    name: "隐形人Pro",
+    overview: "本产品搭载了顶级的隐身系统，在任何社交场合都能完美地降低存在感。内心世界丰富但对外接口有限，情绪稳定且自我认知清晰，只是社交模块常年处于飞行模式。不是冷漠，是默默运行。",
+    scenesYes: ["需要一个安静靠谱的人完成任务时", "独处", "默默观察人类行为"],
+    scenesNo: ["破冰活动", "自我介绍环节", "任何需要主动一点的场合"],
+    notices: [
+      "本产品不响应群发消息、转发链接以及在吗式开场白",
+      "本产品的沉默不代表不开心，请勿反复确认你是不是生气了",
+      "要激活本产品的社交模式，需要找到它感兴趣的特定话题，祝你好运",
+      "本产品在1对1对话中的表现远优于群聊场景"
+    ],
+    faults: [
+      { title: "故障1：聚会上全程没说话但回家后疯狂复盘自己的表现", solution: "本产品的后台分析进程无法关闭，属于设计特色" },
+      { title: "故障2：想主动联系某人但反复打字删除最终放弃", solution: "社交发射模块卡顿，建议从发一个表情包开始降低启动门槛" },
+      { title: "故障3：很久没有人主动找自己，开始怀疑是不是被全世界遗忘了", solution: "本产品的隐身功能太过优秀，建议偶尔手动取消隐身，哪怕只是发一条朋友圈" }
+    ],
+    warranty: "本产品是同批次中最不需要维修的型号。它安静、稳定、可靠，只是不太会让别人知道这一点。世界很吵，能安静地做自己已经是一种能力。但也请偶尔允许自己被看见——你值得被找到。",
+    farewell: "安静不是消失。你在，就够了。偶尔让人知道你在，也没关系。"
+  },
+  "DZ-110": {
+    model: "DZ-110",
+    name: "人形充电宝",
+    overview: "本产品各项核心指标均处于健康运行范围。能量充足、情绪稳定、社交正常、自我认知清晰。严格来说，这份说明书对本产品没什么可警告的。这在当代产品线中属于极其罕见的型号，建议博物馆收藏。",
+    scenesYes: ["几乎所有场景", "给别人充电", "在朋友群里当定海神针"],
+    scenesNo: ["很难找到不适用的场景，这本身就挺可疑的"],
+    notices: [
+      "本产品的稳定运行可能让周围人产生依赖，请注意自身电量消耗",
+      "我很好如果说得太频繁，请定期检查是否真的很好，而不是习惯性报平安",
+      "本产品有时会忘记自己也需要充电，请设置定期自检提醒",
+      "允许自己偶尔不当充电宝，当一回需要充电的设备也没关系"
+    ],
+    faults: [
+      { title: "故障1：突然有一天感到莫名的疲惫但找不到原因", solution: "长期输出的隐性损耗，不是故障而是提醒，该给自己放个假了" },
+      { title: "故障2：别人的负能量很容易传导到自己身上", solution: "共情过载，建议升级情绪防火墙，不是所有人的问题都需要你来解决" },
+      { title: "故障3：不知道怎么向别人示弱或求助", solution: "本产品的求助功能出厂时被折叠了，请手动展开，你帮了那么多人，也该让别人帮帮你了" }
+    ],
+    warranty: "本产品是少数还在正常运转的型号之一，但正常不代表不需要关注。给手机充电你从不忘记，给自己充电请也放在日程表里。你不欠这个世界一个永远满电的自己。",
+    farewell: "满电的你很好，没电的你也值得被好好对待。"
+  },
+  "FG-888": {
+    model: "FG-888",
+    name: "缝合怪 · 限定版",
+    overview: "本产品的各项参数呈现出一种迷人的均匀分布——没有特别突出的指标，也没有特别拉胯的短板。它不属于任何一个标准分类，因为它同时具备所有分类的一点点特征。这不是平庸，这是一种罕见的兼容性。",
+    scenesYes: ["混合型场景", "需要灵活切换状态的场合", "当一个什么都行的人"],
+    scenesNo: ["需要明确自己是哪种人的场合（比如这个测试）"],
+    notices: [
+      "本产品可能在不同时间段呈现完全不同的产品特征，这是正常现象不是人格分裂",
+      "本产品最大的bug是不太确定自己是谁，但换个角度想，这也意味着你还没有被定义",
+      "不必急于给自己贴标签，最有趣的产品往往是说明书写不下的那种",
+      "如果你对这个结果不满意——恭喜，这说明你心里其实知道自己更像哪一个"
+    ],
+    faults: [
+      { title: "故障1：别人问你是什么类型的人时不知道怎么回答", solution: "回答限定版即可，限定的意思是只此一个" },
+      { title: "故障2：在不同社交场合展现出不同的自己，怀疑哪个才是真的", solution: "都是真的，人本来就不止一面" },
+      { title: "故障3：觉得自己哪方面都不够突出", solution: "万能插头不是因为某一项参数最强，而是因为什么接口都能用" }
+    ],
+    warranty: "这份说明书没有成功定义你，但这其实是最好的结果。能被一份15道题的测试完全定义的人生，也太无聊了。你是一台还在自我组装的产品，最终形态由你决定。不急，慢慢来。",
+    farewell: "说明书写不完你，这是你的优势，不是问题。"
+  },
+  "PM-996": {
+    model: "PM-996",
+    name: "永动机",
+    overview: "本产品搭载了一台违反热力学定律的永动引擎，理论上不应该存在，但它就是在运转。能量极高，社交活跃，同时开着十几个项目，手机里有200个未完成的待办事项，每一个都标记了感叹号。问题不在于它能不能跑，而在于没人知道刹车在哪。",
+    scenesYes: ["赶DDL的最后三小时", "突然接到新需求", "同时处理五件事"],
+    scenesNo: ["躺着什么都不做", "安静地等待", "需要承认自己累了的场合"],
+    notices: [
+      "本产品的高效运转可能是一种看起来很忙的防御机制，忙到没时间想别的",
+      "如果本产品突然说我有点累了，请立刻重视，因为它从来不说这句话",
+      "请勿用更多任务来填充本产品的空闲时间，它没有空闲时间",
+      "建议每周强制关机一次，否则迟早会蓝屏"
+    ],
+    faults: [
+      { title: "故障1：同时答应了三个不可能同时完成的事情", solution: "本产品的拒绝模块出厂时未安装，建议学习使用这不行和我做不了两个基础指令" },
+      { title: "故障2：身体已经发出警告信号但选择无视", solution: "本产品习惯性将系统警告标记为已读忽略，建议周围人强制介入" },
+      { title: "故障3：忙了一整天但回想起来不知道忙了什么", solution: "处理器过载导致的记忆写入失败，不是你不努力，是你太努力了" }
+    ],
+    warranty: "本产品的永动模式令人敬佩，但没有任何一台机器应该永远不停。你的价值不取决于你完成了多少任务，而在于你这个人本身。偶尔停下来，不是故障，是保养。能跑的人很多，知道什么时候该停的人才是真正的高配。",
+    farewell: "你已经做得够多了。今天可以停一下，明天还会来的。"
+  },
+  "SL-000": {
+    model: "SL-000",
+    name: "睡眠大师",
+    overview: "本产品的核心功能似乎只剩下一个：睡觉。并且在这个功能上已经做到了行业顶尖水平。任何时间、任何地点、任何姿势，本产品都能在三分钟内进入深度睡眠模式。这不是懒，这是一种天赋。清醒只是两段睡眠之间的过渡状态。",
+    scenesYes: ["床上", "沙发上", "任何可以靠着的地方"],
+    scenesNo: ["需要在上午10点前保持清醒的场合", "开车", "别人正在对你说重要的事的时候"],
+    notices: [
+      "本产品的最佳运行时间为睡醒后的前两小时，请把重要任务安排在这个窗口期",
+      "请勿在本产品刚睡醒时与其讨论人生规划，此时它的操作系统尚未完全加载",
+      "本产品对床、枕头、被子等外设有极高的兼容性和依赖性",
+      "闹钟对本产品的效果约等于对着墙说话"
+    ],
+    faults: [
+      { title: "故障1：周末一觉睡到下午两点，醒来不知道自己是谁", solution: "时间感知模块在长时间休眠后需要重新校准，建议先看一眼手机确认年份" },
+      { title: "故障2：总觉得睡不够，不管睡了多久", solution: "可能不是缺觉，而是缺少醒着的动力。建议找一件让你愿意从床上爬起来的事" },
+      { title: "故障3：在不该睡的场合（开会/上课/约会）犯困", solution: "本产品的睡眠模块无法完全手动关闭，建议随身携带咖啡因作为临时补丁" }
+    ],
+    warranty: "本产品用睡眠来修复世界给它造成的所有损耗，这其实是一种非常智慧的自我保护机制。但如果睡觉开始变成逃避一切的唯一方式，也许是时候看看醒着的世界里有没有什么值得你撑着眼皮去看一看的东西。你值得拥有一个让你想醒来的早晨。",
+    farewell: "好好睡。醒来的时候，也许会有一件小事值得期待。"
+  },
+  "DD-250": {
+    model: "DD-250",
+    name: "嘴替·战斗版",
+    overview: "本产品配备了超高功率的语言输出系统和极其灵敏的不公感应器。一旦检测到不合理的事情、虚伪的客套或者任何形式的装腔作势，本产品会立刻启动嘴替模式，替所有不敢开口的人说出那句话。它不是情商低，它是选择不装。",
+    scenesYes: ["朋友被欺负需要有人出头时", "酒桌上说真话环节", "评论区"],
+    scenesNo: ["需要陪笑的应酬", "领导正在说一个不好笑的笑话", "对方明显不想听真话的时候"],
+    notices: [
+      "本产品的输出不经过社交滤镜处理，可能造成周围人短暂性沉默",
+      "请注意区分：本产品是替别人说话，不是攻击别人。出发点通常是善意的",
+      "本产品说完真话后偶尔会后悔三秒钟，但第四秒就觉得说得对",
+      "与本产品争论需要准备充分的论据，否则建议直接认输"
+    ],
+    faults: [
+      { title: "故障1：因为说了一句大实话导致现场气氛凝固", solution: "本产品的真话输出模块缺少音量调节功能，建议后续版本加装语气缓冲器" },
+      { title: "故障2：发完一大段话之后对方回了一个嗯", solution: "信号传输成功但对方接收器疑似关闭，不是你的问题" },
+      { title: "故障3：有时候替别人出了头，自己却被误伤", solution: "本产品的护盾系统不如攻击系统强，建议适当保护自己，不是每场仗都需要你上" }
+    ],
+    warranty: "这个世界需要敢说真话的人，本产品恰好是其中之一。但请记住，真话的目的是让事情变好，而不是让自己痛快。选择性沉默有时候不是怂，是智慧。你的表达是一种力量，请善用它。",
+    farewell: "说出来需要勇气，你有。记得也留一点给自己。"
+  },
+  "NB-666": {
+    model: "NB-666",
+    name: "表面正常人",
+    overview: "本产品从外观上看一切正常：按时上班，正常社交，表情管理到位，朋友圈干净得体。但系统内部的运行日志显示，本产品实际上每天都在用50%的算力来维持这个正常人的表象，剩下50%用来进行一些不可描述的精神活动。同事觉得你很稳，只有你自己知道内部有多少弹窗在跳。",
+    scenesYes: ["工作场合", "不太熟的社交场合", "需要一个靠谱的人的时候"],
+    scenesNo: ["被要求说出真实想法的场合", "心理咨询室里", "喝了三杯酒之后"],
+    notices: [
+      "本产品的正常模式消耗的电量比它看起来要多得多，请注意续航",
+      "如果你是少数知道本产品真实状态的人，请珍惜这份信任",
+      "本产品在卸下伪装时可能会展现出完全不同的一面，请不要惊讶",
+      "定期让本产品在安全的环境里关闭正常模式，有助于系统健康"
+    ],
+    faults: [
+      { title: "故障1：维持正常太久导致忘了自己本来是什么样的", solution: "建议在独处时做一次系统还原，找回出厂设置里那个不用假装的自己" },
+      { title: "故障2：别人说你真的很稳很成熟的时候，内心觉得讽刺", solution: "你的稳不是假的，但它的代价也是真的。允许自己在对的人面前不稳" },
+      { title: "故障3：偶尔想发一条真实的朋友圈，编辑了半天最终删除", solution: "那条被删掉的才是真正的你。下次试试按发送，可能没你想的那么可怕" }
+    ],
+    warranty: "本产品是一台精密的社会适应机器，伪装能力堪称行业天花板。但长期运行正常模式是有损耗的，没有人应该24小时都在演。找到那个你可以关闭表演模式的人或者地方，定期做一次真实的自己。面具戴久了会长在脸上的——在那之前，请记得摘下来透透气。",
+    farewell: "你不用一直正常。找一个地方，做一次真实的自己，哪怕只有五分钟。"
+  },
+  "ERR-000": {
+    model: "ERR-000",
+    name: "未知信号源",
+    overview: "警告：本产品未通过出厂质检，型号未收录于官方数据库。系统尝试分类时遭遇未知异常，已回滚至安全模式。侦测到多组互相矛盾的行为信号——此产品可能同时运行着多套相互冲突的操作系统，或者它只是彻底走了一条没有说明书的路。两者均无法被标准流程处理。",
+    scenesYes: ["自己都没想清楚的场合", "规则尚未写好的地方", "凌晨3点的某种平静"],
+    scenesNo: ["填表格要求选标准选项的地方", "非此即彼的选择题", "任何需要一个标准答案的地方"],
+    notices: [
+      "请勿尝试用已知框架理解本产品，您的分类系统可能因此崩溃",
+      "本产品不是故障，只是运行的协议尚未被命名",
+      "与本产品深度交流可能引发轻微存在主义震荡，属正常现象",
+      "如果你觉得这个结果很准，说明你也不完全在系统里"
+    ],
+    faults: [
+      { title: "故障1：用所有标准衡量自己都感觉差了一点", solution: "可能是标准本身有问题，本产品建议您换一把尺子" },
+      { title: "故障2：解释自己永远需要很长一段话", solution: "复杂不是缺点，只是别人的处理器还没跟上" },
+      { title: "故障3：有时候觉得自己不太属于任何地方", solution: "已知现象。也许你不是属于某个地方的，而是自己就是一个地方" }
+    ],
+    warranty: "厂商在本产品的档案里只留下了一行注释：// TODO: 分类。但没有人回来填这行代码。这不是遗忘，这是因为有些东西不应该被分类完成。本产品的运行日志仍在写入，故事还没有结局，这本身就是答案。",
+    farewell: "// 未完待续。这行注释是你的，不是bug。"
+  }
+};
+
+// ==================== 全局状态 ====================
+var currentQuestion = 0;
+var answers = [];
+for (var i = 0; i < 15; i++) { answers.push(null); }
+var scores = { E: 0, S: 0, C: 0, K: 0 };
+var userName = "";
+var userYear = null;
+
+// ==================== 工具函数 ====================
+function generateBarcode(container, count) {
+  container.innerHTML = "";
+  for (var i = 0; i < count; i++) {
+    var span = document.createElement("span");
+    container.appendChild(span);
+  }
+}
+
+function init() {
+  generateBarcode(document.getElementById("barcode-top"), 40);
+  var dotsContainer = document.getElementById("progress-dots");
+  dotsContainer.innerHTML = "";
+  for (var i = 0; i < 15; i++) {
+    var dot = document.createElement("div");
+    dot.className = "progress-dot";
+    (function(index) {
+      dot.addEventListener("click", function() {
+        if (answers[index] !== null || index === 0) {
+          goToQuestion(index);
+        }
+      });
+    })(i);
+    dotsContainer.appendChild(dot);
+  }
+
+  // 社交计数器：每隔随机时间小幅递增，模拟实时感
+  var countEl = document.getElementById("social-count");
+  if (countEl) {
+    var base = 12847;
+    function tick() {
+      base += Math.floor(Math.random() * 3);
+      countEl.textContent = base.toLocaleString();
+      setTimeout(tick, 4000 + Math.random() * 8000);
+    }
+    setTimeout(tick, 3000 + Math.random() * 5000);
+  }
+}
+
+function showPage(id) {
+  var pages = document.querySelectorAll(".page");
+  for (var i = 0; i < pages.length; i++) {
+    pages[i].classList.remove("active");
+  }
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+// ==================== 开始 ====================
+document.getElementById("btn-start").addEventListener("click", function() {
+  userName = document.getElementById("input-name").value.trim() || "本产品";
+  var yearInput = document.getElementById("input-year").value;
+  userYear = yearInput ? parseInt(yearInput) : null;
+  currentQuestion = 0;
+  answers = [];
+  for (var i = 0; i < 15; i++) { answers.push(null); }
+  scores = { E: 0, S: 0, C: 0, K: 0 };
+  showPage("page-quiz");
+  renderQuestion(currentQuestion);
+});
+
+// ==================== 答题 ====================
+function renderQuestion(index) {
+  var q = questions[index];
+  document.getElementById("progress-text").textContent = "正在扫描中... " + (index + 1) + "/15";
+  document.getElementById("progress-fill").style.width = (((index + 1) / 15) * 100) + "%";
+  var dots = document.querySelectorAll(".progress-dot");
+  for (var i = 0; i < dots.length; i++) {
+    dots[i].className = "progress-dot";
+    if (answers[i] !== null) dots[i].classList.add("answered");
+    if (i === index) dots[i].classList.add("current");
+  }
+  var numStr = (index + 1) < 10 ? "0" + (index + 1) : "" + (index + 1);
+  document.getElementById("question-number").textContent = "Q" + numStr;
+  document.getElementById("question-text").textContent = q.text;
+  var optionsContainer = document.getElementById("options");
+  optionsContainer.innerHTML = "";
+  for (var i = 0; i < q.options.length; i++) {
+    var btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = q.options[i].text;
+    if (answers[index] === i) btn.classList.add("selected");
+    (function(qIdx, optIdx) {
+      btn.addEventListener("click", function() {
+        selectOption(qIdx, optIdx);
+      });
+    })(index, i);
+    optionsContainer.appendChild(btn);
+  }
+}
+
+function selectOption(qIndex, optIndex) {
+  answers[qIndex] = optIndex;
+  var btns = document.querySelectorAll(".option");
+  for (var i = 0; i < btns.length; i++) {
+    if (i === optIndex) { btns[i].classList.add("selected"); }
+    else { btns[i].classList.remove("selected"); }
+  }
+
+  // 里程碑提示
+  var milestones = { 4: "扫描进度 33% — 系统正在建模", 9: "扫描进度 67% — 即将锁定型号" };
+  if (milestones[qIndex]) {
+    var toast = document.getElementById("milestone-toast");
+    toast.textContent = milestones[qIndex];
+    toast.classList.add("show");
+    setTimeout(function() { toast.classList.remove("show"); }, 2200);
+  }
+
+  // 进度条弹性动画
+  var fill = document.getElementById("progress-fill");
+  fill.style.transition = "width 0.6s cubic-bezier(0.34,1.56,0.64,1)";
+  setTimeout(function() {
+    fill.style.transition = "width 0.5s cubic-bezier(0.22,1,0.36,1)";
+  }, 650);
+
+  setTimeout(function() {
+    if (qIndex < 14) {
+      goToQuestion(qIndex + 1);
+    } else {
+      var allAnswered = true;
+      for (var i = 0; i < answers.length; i++) {
+        if (answers[i] === null) { allAnswered = false; break; }
+      }
+      if (allAnswered) { showResult(); }
+    }
+  }, 400);
+}
+
+function goToQuestion(index) {
+  var area = document.getElementById("question-area");
+  area.classList.add("fade-out");
+  setTimeout(function() {
+    currentQuestion = index;
+    renderQuestion(index);
+    area.classList.remove("fade-out");
+    area.classList.add("fade-in");
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        area.classList.add("show");
+      });
+    });
+    setTimeout(function() {
+      area.classList.remove("fade-in");
+      area.classList.remove("show");
+    }, 350);
+  }, 250);
+}
+
+// ==================== 计分 ====================
+function calculateScores() {
+  scores = { E: 0, S: 0, C: 0, K: 0 };
+  for (var i = 0; i < answers.length; i++) {
+    var optIndex = answers[i];
+    if (optIndex === null) continue;
+    var opt = questions[i].options[optIndex];
+    var keys = Object.keys(opt.scores);
+    for (var j = 0; j < keys.length; j++) {
+      scores[keys[j]] += opt.scores[keys[j]];
+    }
+  }
+  function normalize(raw) {
+    // 题库每题最多影响 2 个维度，分值 ±1 或 ±2，15 题实测原始分范围约 -13 ~ +13
+    // 上下界提为常量，方便题库调整后同步校准
+    var SCORE_MIN = -13, SCORE_MAX = 13;
+    var pct = Math.round(((raw - SCORE_MIN) / (SCORE_MAX - SCORE_MIN)) * 100);
+    return Math.max(0, Math.min(100, pct));
+  }
+  return { E: normalize(scores.E), S: normalize(scores.S), C: normalize(scores.C), K: normalize(scores.K) };
+}
+
+// ==================== 类型理想向量（determineType + calculateMatch 共用）====================
+// 当前版本有意采用 13 型最近邻判定：
+//   加权题库 -> normalize(±13) -> 最近邻匹配 -> FG-888 均衡兜底 -> ERR-000 彩蛋覆盖
+// 如需改回硬阈值，在 determineType 里替换即可，typeIdeals 保持不变供 calculateMatch 使用
+var typeIdeals = {
+  "ZS-404": {E: 33.26, S: 33.26, C: 33.26, K: 41.35},
+  "KG-001": {E: 28.91, S: 28.91, C: 34.2, K: 70.87},
+  "QX-520": {E: 58.31, S: 37.98, C: 58.31, K: 49.13},
+  "BZ-999": {E: 57.64, S: 42.73, C: 49.35, K: 46.61},
+  "MX-200": {E: 35.62, S: 60.29, C: 42.66, K: 62},
+  "YH-007": {E: 49.62, S: 58.72, C: 31.42, K: 61.01},
+  "DZ-110": {E: 73.79, S: 73.79, C: 61.98, K: 55.03},
+  "PM-996": {E: 58.72, S: 47.77, C: 55.59, K: 58.02},
+  "SL-000": {E: 35.34, S: 56.56, C: 37.7, K: 47.85},
+  "DD-250": {E: 54.21, S: 54.21, C: 61.28, K: 62},
+  "NB-666": {E: 58.94, S: 58.94, C: 52.73, K: 67.35},
+  "FG-888": {E: 50.91, S: 50.92, C: 50.92, K: 45.4},
+  "ERR-000": {E: 45, S: 35, C: 25, K: 55}
+};
+
+function determineType(pct) {
+  var weights = { E: 1.2, S: 1.0, C: 1.1, K: 1.0 };
+  var best = null, bestDist = Infinity;
+  for (var key in typeIdeals) {
+    if (key === "ERR-000" || key === "FG-888") continue;
+    var ideal = typeIdeals[key];
+    var dE = (pct.E - ideal.E) * weights.E;
+    var dS = (pct.S - ideal.S) * weights.S;
+    var dC = (pct.C - ideal.C) * weights.C;
+    var dK = (pct.K - ideal.K) * weights.K;
+    var dist = dE*dE + dS*dS + dC*dC + dK*dK;
+    if (dist < bestDist) { bestDist = dist; best = key; }
+  }
+  // FG-888 只在四维都极度均衡时出现（距离中心 < 15）
+  var fg = typeIdeals["FG-888"];
+  var dE = (pct.E - fg.E) * weights.E;
+  var dS = (pct.S - fg.S) * weights.S;
+  var dC = (pct.C - fg.C) * weights.C;
+  var dK = (pct.K - fg.K) * weights.K;
+  var fgDist = Math.sqrt(dE*dE + dS*dS + dC*dC + dK*dK);
+  if (fgDist < 15) return "FG-888";
+  return best || "FG-888";
+}
+
+// ==================== 计算匹配度 ====================
+function calculateMatch(pct, typeKey) {
+  var ideal = typeIdeals[typeKey] || {E:50,S:50,C:50,K:50};
+  var dE = pct.E-ideal.E, dS = pct.S-ideal.S, dC = pct.C-ideal.C, dK = pct.K-ideal.K;
+  var dist = Math.sqrt(dE*dE + dS*dS + dC*dC + dK*dK);
+  var maxDist = Math.sqrt(4*100*100);
+  return Math.max(75, Math.min(99, Math.round(99 - (dist/maxDist)*24)));
+}
+
+// ==================== 显示结果 ====================
+function showResult() {
+  var loading = document.getElementById("loading");
+  loading.classList.add("active");
+
+  requestAnimationFrame(function() {
+    try {
+    var pct = calculateScores();
+    var typeKey = determineType(pct);
+    // 隐藏彩蛋：15 题全选同一列时触发 ERR-000
+    var allSame = true;
+    var firstAns = answers[0];
+    for (var i = 1; i < answers.length; i++) {
+      if (answers[i] !== firstAns) {
+        allSame = false;
+        break;
+      }
+    }
+    if (allSame && firstAns !== null) {
+      typeKey = "ERR-000";
+    }
+    var type = resultTypes[typeKey];
+    var visual = typeVisuals[typeKey];
+    var matchPct = calculateMatch(pct, typeKey);
+
+    // Hero区域
+    var hero = document.getElementById("result-hero");
+    hero.style.background = visual.bgHero;
+    hero.style.color = visual.heroText;
+
+    document.getElementById("result-emoji").textContent = visual.emoji;
+    document.getElementById("result-hero-model").textContent = type.model;
+    document.getElementById("result-hero-name").textContent = type.name;
+
+    var matchTag = document.getElementById("result-match-tag");
+    matchTag.style.background = visual.tagBg;
+    matchTag.style.color = visual.tagText;
+    matchTag.textContent = "匹配度 " + matchPct + "%";
+
+    document.getElementById("result-match-comment").textContent = visual.matchComment;
+
+    // 结果卡片背景
+    document.getElementById("result-card").style.background = visual.bgLight;
+
+    // 保修条款颜色
+    var warrantyEl = document.getElementById("result-warranty");
+    warrantyEl.style.background = visual.bgLight;
+    warrantyEl.style.borderLeftColor = visual.color;
+
+    // 场景打勾颜色
+    var styleTag = document.getElementById("dynamic-style");
+    if (styleTag) styleTag.remove();
+    styleTag = document.createElement("style");
+    styleTag.id = "dynamic-style";
+    styleTag.textContent = ".scene-yes::before { color: " + visual.color + "; } .fault-solution { border-left-color: " + visual.color + "; } .result-section-title::before { color: " + visual.color + "; opacity: 0.7; }";
+    document.head.appendChild(styleTag);
+
+    // 元信息
+    document.getElementById("result-nickname").textContent = userName;
+    if (userYear) {
+      document.getElementById("result-date").textContent = userYear + "年";
+      var runtime = new Date().getFullYear() - userYear;
+      document.getElementById("result-runtime").textContent = runtime + " 年";
+    } else {
+      document.getElementById("result-date").textContent = "未知";
+      document.getElementById("result-runtime").textContent = "保密";
+    }
+
+    // 动态固件版本
+    var firmwareMap = {
+      "ZS-404": "2026 · 已停止支持",
+      "KG-001": "2026 · 低功耗省电版",
+      "QX-520": "2026 · 情绪Beta测试版",
+      "BZ-999": "2026 · 超频不稳定版",
+      "MX-200": "2026 · 节能优化版",
+      "YH-007": "2026 · 静默运行版",
+      "DZ-110": "2026 · 满血旗舰版",
+      "FG-888": "2026 · 未定义开发版",
+      "PM-996": "2026 · 永不待机版",
+      "SL-000": "2026 · 深度休眠版",
+      "DD-250": "2026 · 真话无滤镜版",
+      "NB-666": "2026 · 伪装稳定版",
+      "ERR-000": "2026 · 未知协议版"
+    };
+    document.getElementById("result-firmware").textContent = firmwareMap[typeKey] || "2026 · 勉强兼容版";
+
+    // 概述
+    document.getElementById("result-overview").textContent = type.overview;
+
+    // 雷达图
+    (function drawRadar() {
+      var canvas = document.getElementById("result-radar");
+      var logicalSize = 220;
+      var pixelRatio = Math.max(2, window.devicePixelRatio || 1);
+      canvas.style.width = logicalSize + "px";
+      canvas.style.height = logicalSize + "px";
+      canvas.width = logicalSize * pixelRatio;
+      canvas.height = logicalSize * pixelRatio;
+
+      var ctx = canvas.getContext("2d");
+      ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      ctx.clearRect(0, 0, logicalSize, logicalSize);
+
+      var W = logicalSize, H = logicalSize;
+      var cx = W / 2, cy = H / 2;
+      var R = 72;
+      var axes = [
+        { key: "E", angle: -Math.PI/2 },
+        { key: "C", angle: 0 },
+        { key: "S", angle: Math.PI/2 },
+        { key: "K", angle: Math.PI }
+      ];
+      var monoFont = "'SFMono-Regular', 'Consolas', 'Courier New', monospace";
+
+      // 背景网格 (3层)
+      for (var g = 1; g <= 3; g++) {
+        var gr = R * g / 3;
+        ctx.beginPath();
+        for (var a = 0; a < axes.length; a++) {
+          var gx = cx + gr * Math.cos(axes[a].angle);
+          var gy = cy + gr * Math.sin(axes[a].angle);
+          if (a === 0) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = "rgba(0,0,0,0.08)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // 轴线
+      for (var a = 0; a < axes.length; a++) {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + R * Math.cos(axes[a].angle), cy + R * Math.sin(axes[a].angle));
+        ctx.strokeStyle = "rgba(0,0,0,0.12)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // 数据多边形
+      ctx.beginPath();
+      for (var a = 0; a < axes.length; a++) {
+        var v = pct[axes[a].key] / 100;
+        var px = cx + R * v * Math.cos(axes[a].angle);
+        var py = cy + R * v * Math.sin(axes[a].angle);
+        if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.save();
+      ctx.globalAlpha = 0.18;
+      ctx.fillStyle = visual.color;
+      ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = visual.color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 数据点 + 数值
+      for (var a = 0; a < axes.length; a++) {
+        var v = pct[axes[a].key] / 100;
+        var px = cx + R * v * Math.cos(axes[a].angle);
+        var py = cy + R * v * Math.sin(axes[a].angle);
+        ctx.beginPath();
+        ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = visual.color;
+        ctx.fill();
+        var numOffset = 13;
+        var nx = cx + (R * v + numOffset) * Math.cos(axes[a].angle);
+        var ny = cy + (R * v + numOffset) * Math.sin(axes[a].angle);
+        ctx.font = "600 11px " + monoFont;
+        ctx.fillStyle = "rgba(0,0,0,0.68)";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(pct[axes[a].key], nx, ny);
+      }
+
+    })();
+
+    // 场景
+    var scenesContainer = document.getElementById("result-scenes");
+    scenesContainer.innerHTML = "";
+    for (var i = 0; i < type.scenesYes.length; i++) {
+      var div = document.createElement("div");
+      div.className = "scene-yes";
+      div.textContent = type.scenesYes[i];
+      scenesContainer.appendChild(div);
+    }
+    for (var i = 0; i < type.scenesNo.length; i++) {
+      var div = document.createElement("div");
+      div.className = "scene-no";
+      div.textContent = type.scenesNo[i];
+      scenesContainer.appendChild(div);
+    }
+
+    // 注意事项
+    var noticesContainer = document.getElementById("result-notices");
+    noticesContainer.innerHTML = "";
+    for (var i = 0; i < type.notices.length; i++) {
+      var div = document.createElement("div");
+      div.className = "notice-item";
+      div.textContent = type.notices[i];
+      noticesContainer.appendChild(div);
+    }
+
+    // 故障
+    var faultsContainer = document.getElementById("result-faults");
+    faultsContainer.innerHTML = "";
+    for (var i = 0; i < type.faults.length; i++) {
+      var faultDiv = document.createElement("div");
+      faultDiv.className = "fault-item";
+      var titleDiv = document.createElement("div");
+      titleDiv.className = "fault-title";
+      titleDiv.textContent = type.faults[i].title;
+      var solDiv = document.createElement("div");
+      solDiv.className = "fault-solution";
+      solDiv.textContent = type.faults[i].solution;
+      faultDiv.appendChild(titleDiv);
+      faultDiv.appendChild(solDiv);
+      faultsContainer.appendChild(faultDiv);
+    }
+
+    // 保修
+    document.getElementById("result-warranty").textContent = type.warranty;
+
+    // 出厂寄语
+    document.getElementById("result-farewell").textContent = type.farewell || "";
+
+    // 条形码
+    var barcodeLines = document.getElementById("result-barcode-lines");
+    generateBarcode(barcodeLines, 50);
+    var now = new Date();
+    var dateStr = now.getFullYear().toString() +
+      String(now.getMonth()+1).padStart(2,"0") +
+      String(now.getDate()).padStart(2,"0");
+    var tsStr = String(now.getTime()).slice(-6);
+    document.getElementById("result-barcode-id").textContent = "SN-" + dateStr + "-" + tsStr;
+    } catch (e) {
+      console.error("Failed to render result:", e);
+      loading.classList.remove("active");
+      alert("生成说明书时出了点问题，请重试");
+      return;
+    }
+
+    // 计算与渲染完成后，保底停留 400ms 再进入结果页
+    setTimeout(function() {
+      loading.classList.remove("active");
+      showPage("page-result");
+    }, 400);
+  });
+}
+
+// ==================== 保存图片 ====================
+document.getElementById("btn-save").addEventListener("click", function() {
+  var card = document.getElementById("result-card");
+  var btn = document.getElementById("btn-save");
+  btn.textContent = "生成中...";
+  btn.disabled = true;
+
+  // 展开所有折叠块，截完再恢复
+  var details = card.querySelectorAll("details");
+  var wasOpen = [];
+  for (var i = 0; i < details.length; i++) {
+    wasOpen[i] = details[i].open;
+    details[i].open = true;
+  }
+
+  function restore() {
+    for (var i = 0; i < details.length; i++) {
+      details[i].open = wasOpen[i];
+    }
+  }
+
+  if (typeof html2canvas === "undefined") {
+    var script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
+    script.onload = function() { doCapture(card, btn, restore); };
+    script.onerror = function() {
+      restore();
+      btn.textContent = "保存失败，请长按截图";
+      btn.disabled = false;
+    };
+    document.head.appendChild(script);
+  } else {
+    doCapture(card, btn, restore);
+  }
+});
+
+function doCapture(card, btn, restore) {
+  card.classList.add("is-exporting");
+  html2canvas(card, {
+    scale: 2,
+    backgroundColor: null,
+    useCORS: true,
+    logging: false
+  }).then(function(canvas) {
+    card.classList.remove("is-exporting");
+    restore();
+    var link = document.createElement("a");
+    link.download = "精神状态说明书_" + userName + ".png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    btn.textContent = "保存为图片";
+    btn.disabled = false;
+    var toast = document.getElementById("save-toast");
+    toast.classList.add("show");
+    setTimeout(function() { toast.classList.remove("show"); }, 2000);
+  })["catch"](function() {
+    card.classList.remove("is-exporting");
+    restore();
+    btn.textContent = "保存失败，请长按截图";
+    setTimeout(function() {
+      btn.textContent = "保存为图片";
+      btn.disabled = false;
+    }, 2000);
+  });
+}
+
+// ==================== 再测一次 ====================
+document.getElementById("btn-retry").addEventListener("click", function() {
+  document.getElementById("input-name").value = "";
+  document.getElementById("input-year").value = "";
+  showPage("page-home");
+});
+
+// ==================== 启动 ====================
+init();
+</script>
+</body>
+</html>
